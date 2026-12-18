@@ -1,0 +1,7 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+---
+<BaseLayout title="Page not found | Hopscot" description="The requested Hopscot page could not be found.">
+  <main id="main-content" class="container page"><div class="page-heading"><p class="error-code">404</p><h1>Page not found</h1><p>That address does not match a Hopscot page. Use these links to get back to the right place.</p></div><div class="recovery-links"><a class="button" href="/">Return home</a><a class="button secondary" href="/docs/">Documentation</a><a class="button secondary" href="/download/">Downloads</a></div></main>
+</BaseLayout>
+<style>.error-code{font-family:'Geist Mono Variable',monospace;font-weight:500;}.recovery-links{display:flex;flex-wrap:wrap;gap:12px;}</style>

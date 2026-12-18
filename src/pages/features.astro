@@ -1,0 +1,12 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import FeatureRows from '../components/FeatureRows.astro';
+import CrossingDemo from '../components/CrossingDemo.astro';
+---
+<PageLayout title="Features" description="Control your paired computers and share what you need across a local network.">
+  <div data-reveal class="features-demo"><CrossingDemo /><p><a class="text-link" href="/docs/crossing-effects/">Explore all 18 crossing effects →</a></p></div>
+  <FeatureRows />
+  <section class="section prose"><h2>Shared workspace</h2><p>Arrange screens from a paired member, apply the layout, and synchronize it to the workspace. Device identity stays tied to its certificate when network addresses change.</p><p><a href="/docs/devices/">Device arrangement and management</a></p><h2>Pairing and recovery</h2><p>Use a temporary six-digit code to establish trust. Hopscot uses authenticated connections, supports direct Ethernet, and includes input recovery controls and a configurable release shortcut.</p><p><a href="/docs/pairing/">Pair devices</a> · <a href="/docs/direct-ethernet/">Direct Ethernet</a> · <a href="/docs/diagnostics/">Diagnostics</a> · <a href="/docs/security/">Security and local trust</a></p><h2>Native desktop controls</h2><p>The egui/eframe interface provides device management, file-transfer history, appearance settings and input crossing effects. The daemon and CLI handle the background work.</p><p><a href="/docs/settings/">Explore settings</a></p><p class="info-note">The 0.11.2 release notes identify final hardware validation that remains pending, including physical input crossing, Windows clipboard behavior and reconnection. <a href="/changelog/">Read the release notes.</a></p><a class="button" href="/download/">Download Hopscot</a></section>
+</PageLayout>
+
+<style>.features-demo{max-width:1060px;margin:0 auto 40px;}.features-demo p{margin-top:18px;}</style>

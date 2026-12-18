@@ -1,0 +1,31 @@
+---
+import { getCollection } from 'astro:content';
+import DocsLayout from '../../layouts/DocsLayout.astro';
+const articles = (await getCollection('docs')).sort((a,b)=>a.data.order-b.data.order);
+---
+<DocsLayout title="Documentation" description="Learn how to install, configure, pair and use Hopscot across your computers.">
+  <label for="docs-search">Search documentation</label><input id="docs-search" type="search" placeholder="Search guides…" autocomplete="off"/><p id="search-status" role="status" class="search-status"></p>
+  <ul class="guide-list">{articles.map(article=><li data-search={`${article.data.title} ${article.data.description} ${article.body ?? ''}`.toLowerCase()}><a href={`/docs/${article.id}/`}><strong>{article.data.title}</strong><span>{article.data.description}</span></a></li>)}</ul>
+</DocsLayout>
+<script>
+  const input=document.querySelector<HTMLInputElement>('#docs-search')!;
+  const status=document.querySelector<HTMLElement>('#search-status')!;
+  const guides=Array.from(document.querySelectorAll<HTMLElement>('.guide-list li'));
+  input.addEventListener('input',()=>{
+    const terms=input.value.trim().toLowerCase().split(/\s+/);
+    let matches=0;
+    for(const guide of guides){ guide.hidden=!terms.every(term=>guide.dataset.search?.includes(term)); if(!guide.hidden) matches++; }
+    status.textContent=input.value.trim()?(matches ? `${matches} ${matches===1?'guide':'guides'} found` : 'No guides match your search. Try another term.'):'';
+  });
+</script>
+<style>
+  label { display:block;font-weight:500;margin-bottom:8px; }
+  input { width:100%; font:inherit; padding:10px 12px; border:1px solid var(--border); border-radius:8px; background:var(--surface); color:var(--foreground); }
+  .search-status { color:var(--muted);font-size:.875rem; }
+  .guide-list { padding:0;list-style:none; }
+  .guide-list li { border-top:1px solid var(--border); }
+  .guide-list a { display:block;text-decoration:none;padding:15px 0; }
+  .guide-list a:hover strong { text-decoration:underline; }
+  .guide-list strong,.guide-list span { display:block; }
+  .guide-list span { font-size:.9375rem;color:var(--muted); }
+</style>

@@ -1,0 +1,11 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { comparisons } from '../../data/comparisons';
+export function getStaticPaths(){return comparisons.map(item=>({params:{slug:item.slug},props:{item}}));}
+const {item}=Astro.props;
+---
+<PageLayout title={`Hopscot and ${item.name}`} description={item.summary}>
+  <a class="text-link" href="/compare/">← All comparisons</a>
+  <section class="section"><p class="info-note">Reviewed 18 December 2026. Hopscot v0.11.2 compared with {item.version}. Feature information is based on published documentation; hardware and comparative performance have not been tested.</p><div class="table-scroll"><table><thead><tr><th scope="col">Capability</th><th scope="col">Hopscot 0.11.2</th><th scope="col">{item.name}</th></tr></thead><tbody>{item.rows.map(([label,left,right])=><tr><th scope="row">{label}</th><td>{left}</td><td>{right}</td></tr>)}</tbody></table></div></section>
+  <section class="prose"><h2>Choose for your workspace</h2><p>{item.guidance}</p><h2>Sources</h2><ul><li><a href="https://github.com/hopscot-app/hopscot/tree/v0.11.2">Hopscot release source</a></li><li><a href={item.source}>{item.name} reference documentation</a></li></ul><p><a class="button" href="/download/">Get Hopscot</a></p></section>
+</PageLayout>

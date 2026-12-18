@@ -1,0 +1,14 @@
+---
+import { features } from '../data/features';
+import FeatureVisual from './FeatureVisual.astro';
+---
+<div class="feature-rows">
+  {features.map(feature => <article class="feature-row"><div><h2>{feature.title}</h2><p>{feature.description}</p><a class="text-link" href={feature.href}>{feature.label} <span aria-hidden="true">↗</span></a></div><FeatureVisual icon={feature.icon}/></article>)}
+</div>
+<style>
+  .feature-row { display:grid; grid-template-columns:1fr 1fr; gap:clamp(24px,6vw,80px); align-items:center; padding-block:40px; border-top:1px solid var(--border); }
+  .feature-row:nth-child(even) > div:first-child { order:2; }
+  h2 { margin:0; }
+  p { color:var(--muted); max-width:50ch; margin-block:16px; }
+  @media(max-width:700px) { .feature-row { grid-template-columns:1fr; } .feature-row:nth-child(even)>div:first-child { order:0; } }
+</style>

@@ -1,0 +1,12 @@
+---
+const { icon } = Astro.props;
+---
+<div class="feature-visual" aria-hidden="true">
+  {icon === 'monitors' && <svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="2"><rect x="22" y="30" width="126" height="86" rx="5"/><rect x="172" y="30" width="126" height="86" rx="5"/><path d="M85 116v20m-23 0h46m127-20v20m-23 0h46M130 72h60m-9-8 9 8-9 8"/><path d="m75 57 0 24 7-7 7 10 5-4-7-9 9-1z" fill="currentColor" stroke="none"/></svg>}
+  {icon === 'clipboard' && <svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="2"><rect x="55" y="39" width="65" height="88" rx="5"/><rect x="72" y="30" width="31" height="17" rx="3" fill="var(--surface)"/><path d="M71 67h33m-33 12h33m-33 12h24M135 82h48m-8-8 8 8-8 8"/><rect x="200" y="39" width="65" height="88" rx="5"/><rect x="217" y="30" width="31" height="17" rx="3" fill="var(--surface)"/><path d="M216 67h33m-33 12h33m-33 12h24"/></svg>}
+  {icon === 'files' && <svg viewBox="0 0 320 160" fill="none" stroke="currentColor" stroke-width="2"><path d="M26 58v58h91V51H71l-9-10H26zM203 58v58h91V51h-46l-9-10h-36zM132 80h56m-9-8 9 8-9 8"/><path d="m236 82 9 9 19-19"/></svg>}
+</div>
+<style>
+  .feature-visual { display:grid; place-items:center; min-height: 190px; background:var(--surface); border:1px solid var(--border); border-radius:10px; padding:24px; color:var(--foreground); }
+  svg { width:min(100%,340px); height:auto; }
+</style>

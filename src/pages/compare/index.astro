@@ -1,0 +1,9 @@
+---
+import PageLayout from '../../layouts/PageLayout.astro';
+import { comparisons } from '../../data/comparisons';
+---
+<PageLayout title="Find the right way to share" description="Compare Hopscot with other software KVMs and physical switches. Choose according to your operating systems, desk layout and sharing needs.">
+  <div class="comparison-grid">{comparisons.map(item=><a class="comparison-row" href={`/compare/${item.slug}/`}><div><h2>{item.name}</h2><p>{item.summary}</p></div><div><span>{item.version}</span><span class="comparison-arrow" aria-hidden="true">→</span></div></a>)}</div>
+  <section class="section prose"><h2>What makes the difference?</h2><p>The best fit depends on which operating systems you use, how your displays connect, how you establish trust and whether you need clipboard or file sharing. These comparisons describe reviewed documentation and release capabilities. We have no controlled performance comparison between the products.</p><a class="button" href="/download/#compatibility">Check Hopscot compatibility</a></section>
+</PageLayout>
+<style>.comparison-grid { border-top:1px solid var(--border); }.comparison-row { display:grid;grid-template-columns:minmax(0,1fr) minmax(140px,.45fr);gap:24px;align-items:center;padding:24px 12px;border-bottom:1px solid var(--border);text-decoration:none;transition:background .18s ease; }.comparison-row:hover {background:var(--surface);}.comparison-row h2 {font-size:1.5rem;margin:0;}.comparison-row p{color:var(--muted);margin:6px 0 0;}.comparison-row>div:last-child {display:flex;align-items:center;justify-content:space-between;gap:18px;color:var(--muted);font-size:.875rem;}.comparison-arrow{font-size:1.35rem;color:var(--foreground);transition:transform .2s var(--ease-out);}.comparison-row:hover .comparison-arrow {transform:translateX(4px);}@media(max-width:600px){.comparison-row{grid-template-columns:1fr;gap:8px;}}</style>

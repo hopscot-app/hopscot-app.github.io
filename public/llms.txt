@@ -1,0 +1,13 @@
+# Hopscot
+
+> Free and open-source software KVM for Windows and KDE Plasma Wayland.
+
+Hopscot shares keyboard and mouse input, supported plain-text clipboard content and files across paired computers on a local network.
+
+- [Homepage](https://hopscot-app.github.io/)
+- [Features](https://hopscot-app.github.io/features/)
+- [Downloads](https://hopscot-app.github.io/download/)
+- [Documentation](https://hopscot-app.github.io/docs/)
+- [Benchmarks](https://hopscot-app.github.io/benchmarks/)
+- [Changelog](https://hopscot-app.github.io/changelog/)
+- [Application repository](https://github.com/hopscot-app/hopscot)

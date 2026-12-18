@@ -1,0 +1,125 @@
+---
+const { compact = false } = Astro.props;
+---
+<figure class:list={['crossing-demo', { compact }]} data-crossing-demo>
+  <div class="demo-frame">
+    <div class="demo-top"><span><span class="connection-dot"></span> Local workspace</span><span class="demo-effect"><span class="glow-swatch"></span> Glow effect</span></div>
+    <div class="desktop-stage" aria-hidden="true">
+      <div class="desktop linux-desktop">
+        <div class="desktop-bar"><img src="/icons/linux.svg" alt=""/><span>Linux</span><span class="desktop-clock">KDE Plasma</span></div>
+        <div class="desktop-window editor-window"><div class="window-bar"><span>Code</span><span class="window-controls">—　×</span></div><div class="editor-content"><aside><span>workspace</span><i></i><i></i><i></i></aside><div class="code-lines"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="dock"><div></div><div></div><div></div><div></div></div>
+        <div class="edge-glow left-glow"></div>
+      </div>
+      <div class="desktop windows-desktop">
+        <div class="desktop-bar"><img src="/icons/windows.svg" alt=""/><span>Windows</span><span class="desktop-clock">Desktop</span></div>
+        <div class="desktop-window files-window"><div class="window-bar"><span>Documents</span><span class="window-controls">—　×</span></div><div class="files-content"><aside><i></i><i></i><i></i><i></i></aside><div class="file-grid">{Array.from({length:6},()=> <div><svg viewBox="0 0 32 25"><path d="M2 4h11l3 4h14v15H2z"/></svg><i></i></div>)}</div></div></div>
+        <div class="dock"><div></div><div></div><div></div><div></div></div>
+        <div class="edge-glow right-glow"></div>
+      </div>
+      <div class="demo-pointer"><svg viewBox="0 0 26 32"><path d="M3 2v25l7-7 5 10 5-3-5-10h10z" fill="#fff" stroke="#171717" stroke-width="1.5" stroke-linejoin="round"/></svg></div>
+    </div>
+    <div class="demo-bottom"><div class="demo-device"><span class="active-dot dot-linux"></span> Linux <span class="demo-device-note">Keyboard + mouse</span></div><span class="network-line" aria-hidden="true"><svg viewBox="0 0 50 20" fill="none"><path d="M2 10h46m-8-5 8 5-8 5M10 5l-8 5 8 5" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/></svg></span><div class="demo-device right-device"><span class="active-dot dot-windows"></span> Windows</div></div>
+  </div>
+  <figcaption><span>Illustrative desktop crossover · Glow</span><div class="demo-controls" hidden><button type="button" class="demo-replay" aria-label="Replay desktop crossover"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10a9 9 0 1 1 2 8M3 4v6h6"/></svg>Replay</button><button type="button" class="demo-play" aria-label="Pause desktop crossover">Pause</button></div></figcaption>
+</figure>
+<style>
+  .crossing-demo { margin:0; min-width:0; text-align:left; }
+  .demo-frame { border:1px solid #37383b; border-radius:14px; background:#161719; color:#f1f1ef; padding:clamp(12px,2.4vw,28px); }
+  .demo-top,.demo-bottom { display:flex; justify-content:space-between; align-items:center; gap:12px; font-size:.8125rem; }
+  .demo-top { padding-bottom:clamp(14px,2vw,24px); color:#c7c7c9; }
+  .demo-top>span,.demo-device { display:flex; align-items:center; gap:8px; }
+  .connection-dot,.active-dot { width:7px; height:7px; flex:none; border-radius:50%; background:#666; }
+  .connection-dot,.dot-linux { background:#5fd4f4; }
+  .glow-swatch { width:12px; height:12px; border-radius:3px; background:#5fd4f4; }
+  .desktop-stage { position:relative; display:grid; grid-template-columns:1fr 1fr; gap:8px; align-items:stretch; }
+  .desktop { aspect-ratio:16/10; min-width:0; position:relative; overflow:hidden; border-radius:7px; border:1px solid #515257; background:#292b30; }
+  .windows-desktop { background:#24272e; }
+  .desktop-bar { height:12%; padding:0 5%; display:flex; align-items:center; gap:6px; font-size:clamp(.5rem,1.1vw,.75rem); background:#202124; color:#e4e4e6; }
+  .desktop-bar img { width:1em;height:1em;filter:brightness(0) invert(1); }
+  .desktop-clock { margin-left:auto;color:#a8a9ac; }
+  .desktop-window { position:absolute; inset:22% 10% 16%; border:1px solid #54565c; background:#1b1d20; border-radius:5px; overflow:hidden; box-shadow:0 8px 18px #0003; }
+  .window-bar { height:19%; background:#34363b; padding:0 6%; display:flex; align-items:center; justify-content:space-between; font-size:clamp(.45rem,1vw,.7rem); color:#e3e3e5; }
+  .window-controls { color:#a2a2a5; }
+  .editor-content,.files-content { display:grid;grid-template-columns:30% 1fr;height:81%; }
+  .editor-content aside,.files-content aside { background:#25272a;padding:10% 11%; font-size:clamp(.4rem,.8vw,.65rem); color:#a6a6a7; }
+  .editor-content i,.files-content i { display:block; height:4px; border-radius:1px; background:#555960; margin:7px 0; width:75%; }
+  .code-lines { padding:6% 9%; }
+  .code-lines i { background:#8a929e; height:3px; margin:0 0 8%; width:68%; }
+  .code-lines i:nth-child(3n) { width:41%; background:#5aadb9; }
+  .code-lines i:nth-child(4n) { margin-left:12%;width:75%; }
+  .file-grid { display:grid;grid-template-columns:repeat(3,1fr);gap:8%; padding:9%;align-content:center; }
+  .file-grid svg { display:block;width:80%;margin:auto;fill:#989a9f; }
+  .file-grid i { width:85%;height:3px;margin:4px auto;background:#56585d; }
+  .dock { position:absolute;bottom:3%;left:40%;right:40%;height:4%;display:flex;gap:12%;justify-content:center; }
+  .dock div { width:15%;aspect-ratio:1;border-radius:1px;background:#9b9ca0; }
+  .edge-glow { position:absolute;top:0;bottom:0;width:12%;opacity:0;pointer-events:none; }
+  .left-glow { right:0;transform-origin:right center;background:linear-gradient(to left,#5fd4f4,transparent); }
+  .right-glow { left:0;transform-origin:left center;background:linear-gradient(to right,#5fd4f4,transparent); }
+  .demo-pointer { position:absolute;left:0;top:0;width:clamp(17px,2.7vw,28px);height:auto;pointer-events:none;transform:translate(0,0); }
+  .demo-pointer svg { width:100%;height:auto;display:block; }
+  .demo-pointer { left:28%;top:49%; }
+  .demo-bottom { padding-top:clamp(14px,2vw,24px); }
+  .demo-device { color:#eee;font-weight:500; }
+  .demo-device-note { color:#a0a1a3;font-size:.75rem;font-weight:400; }
+  .network-line {color:#87898f;display:flex;align-items:center; width:50px;margin-left:auto;margin-right:auto;}
+  .network-line svg {width:100%;}
+  figcaption { display:flex;justify-content:space-between;align-items:center;gap:12px; margin-top:12px;color:var(--muted);font-size:.8125rem; }
+  .demo-controls:not([hidden]) { display:flex;gap:8px; }
+  .demo-controls button { border:1px solid var(--border);border-radius:6px;color:var(--foreground);background:var(--surface);min-height:40px;padding:6px 10px;display:flex;align-items:center;gap:6px;cursor:pointer;font-size:.8125rem; }
+  .demo-controls button:hover { background:var(--hover); }
+  .demo-controls svg { width:15px;height:15px; }
+  @media(max-width:550px) { .desktop-stage {gap:4px;} .desktop-clock,.demo-device-note {display:none;} .demo-top,.demo-bottom {font-size:.75rem;} .desktop-window {inset:20% 6% 14%;} .editor-content i,.files-content i {height:2px;margin:3px 0;} .code-lines i {margin-bottom:5%;} figcaption { flex-wrap:wrap; } .demo-controls button {min-height:44px;} }
+</style>
+<script>
+  import gsap from 'gsap';
+  for (const demo of document.querySelectorAll<HTMLElement>('[data-crossing-demo]')) {
+    const stage=demo.querySelector<HTMLElement>('.desktop-stage')!;
+    const pointer=demo.querySelector<HTMLElement>('.demo-pointer')!;
+    const play=demo.querySelector<HTMLButtonElement>('.demo-play')!;
+    const replay=demo.querySelector<HTMLButtonElement>('.demo-replay')!;
+    const motion=matchMedia('(prefers-reduced-motion: reduce)');
+    let inView=false;
+    let wantsPlay=!motion.matches;
+    let timeline:gsap.core.Timeline;
+    const render=()=>{
+      const width=stage.clientWidth;
+      const height=stage.clientHeight;
+      const left=width*.28, right=width*.72, seam=width*.5;
+      timeline?.kill();
+      gsap.set(pointer,{left:0,top:0,x:left,y:height*.49});
+      gsap.set(demo.querySelectorAll('.edge-glow'),{opacity:0,scaleX:1});
+      gsap.set(demo.querySelector('.dot-linux'),{backgroundColor:'#5fd4f4'});
+      gsap.set(demo.querySelector('.dot-windows'),{backgroundColor:'#666'});
+      timeline=gsap.timeline({paused:true,repeat:-1,repeatDelay:1.35});
+      const crossing=1.3;
+      timeline.to(pointer,{x:seam-6,y:height*.48,duration:.78,ease:'power2.inOut'},.52)
+        .to(pointer,{x:right,y:height*.49,duration:.72,ease:'power2.out'},crossing)
+        .fromTo(demo.querySelector('.left-glow'),{opacity:1,scaleX:1},{opacity:0,scaleX:.35,duration:.18,ease:'none',immediateRender:false},crossing)
+        .set(demo.querySelector('.dot-linux'),{backgroundColor:'#666'},crossing)
+        .set(demo.querySelector('.dot-windows'),{backgroundColor:'#5fd4f4'},crossing)
+        .to(pointer,{x:seam+6,y:height*.57,duration:.78,ease:'power2.inOut'},3.25)
+        .to(pointer,{x:left,y:height*.49,duration:.72,ease:'power2.out'},4.03)
+        .fromTo(demo.querySelector('.right-glow'),{opacity:1,scaleX:1},{opacity:0,scaleX:.35,duration:.18,ease:'none',immediateRender:false},4.03)
+        .set(demo.querySelector('.dot-windows'),{backgroundColor:'#666'},4.03)
+        .set(demo.querySelector('.dot-linux'),{backgroundColor:'#5fd4f4'},4.03);
+      sync();
+    };
+    function sync(){
+      timeline?.paused(!wantsPlay||!inView||document.hidden);
+      play.textContent=wantsPlay?'Pause':'Play';
+      play.setAttribute('aria-label',wantsPlay?'Pause desktop crossover':'Play desktop crossover');
+    }
+    const observer=new IntersectionObserver(([entry])=>{inView=entry.isIntersecting;sync();},{threshold:.25});
+    observer.observe(demo);
+    const resize=new ResizeObserver(render);resize.observe(stage);render();
+    demo.querySelector<HTMLElement>('.demo-controls')!.hidden=false;
+    play.addEventListener('click',()=>{wantsPlay=!wantsPlay;sync();});
+    replay.addEventListener('click',()=>{wantsPlay=true;timeline.restart();sync();});
+    motion.addEventListener('change',()=>{wantsPlay=!motion.matches;if(motion.matches)render();sync();});
+    document.addEventListener('visibilitychange',sync);
+    // Full-document navigation is used; suspend on history cache and resume on restore.
+    window.addEventListener('pagehide',()=>timeline.pause());
+    window.addEventListener('pageshow',sync);
+  }
+</script>

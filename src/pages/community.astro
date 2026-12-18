@@ -1,0 +1,7 @@
+---
+import PageLayout from '../layouts/PageLayout.astro';
+import { repository } from '../data/navigation';
+---
+<PageLayout title="Community" description="Help improve Hopscot through feedback, testing and contributions.">
+  <div class="prose"><h2>Report an issue</h2><p>Include your Hopscot version, operating system and desktop session, steps to reproduce, what you expected, and what happened. Describe logs or diagnostics with personal identifiers and sensitive data removed.</p><a class="button" href={`${repository}/issues`}>Open GitHub issues</a><h2 id="contribute">Contribute</h2><p>Read the source and setup instructions, discuss changes in an issue, then submit a pull request. Hardware verification across KDE Wayland and Windows is particularly valuable.</p><p><a href={repository}>Source repository</a> · <a href={`${repository}/blob/main/docs/SETUP.md`}>Development setup</a> · <a href={`${repository}/pulls`}>Pull requests</a></p><h2>Explore the project</h2><p>Read the <a href="/about/">project background and upstream credits</a>, <a href="/changelog/">release notes</a>, and <a href="/benchmarks/">performance reports</a>.</p></div>
+</PageLayout>
